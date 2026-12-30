@@ -37,7 +37,9 @@ def cell(scores_by_split, task, metrics):
                     per_split[split] = vals
     if not per_split:
         return None
-    if task == "MultiLongDocRetrieval" and {"dev", "test"} <= per_split.keys():
+    if task == "MultiLongDocRetrieval":
+        if not {"dev", "test"} <= per_split.keys():
+            return None
         return [(per_split["dev"][i] + per_split["test"][i]) / 2 for i in range(len(metrics))]
     for pref in ("test", "dev"):
         if pref in per_split:
